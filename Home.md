@@ -92,7 +92,7 @@ Any properties missing will be set into their default values. Any other properti
 | Property | Data Type | Default | Description |
 |---|---|---|---|
 | label | `String` | `-Unset Label-` | The text displayed on the left of the input control, and sometimes on top |
-| type | `String` | `text` | One of these: <ul><li>**text**: Basic text input</li><li>**input-trans**: Translated text. Languages are defined `app.js`. Languages may be hidden.</li><li>**checkbox**: Checkbox</li><li>**select**: Select box</li><li>**editor-trans**: Text area translations with TinyMCE. Languages are same as input-trans</li><li>**date**: Date input with VueBootstrapDatetimePicker</li><li>**slot**: Not a field, but generates a place to insert Vue nodes</li><li>**group**: Not a field, but groups fields under a manageable section</li><li>**hardcoded**: Not displayed, but will be included in form value.</li></ul> |
+| type | `String` | `text` | One of these: <ul><li>**text**: Basic text input</li><li>**input-trans**: Translated text. Languages are defined under `window`. Languages may be hidden.</li><li>**checkbox**: Checkbox</li><li>**select**: Select box</li><li>**editor-trans**: Text area translations with TinyMCE. Languages are same as input-trans</li><li>**date**: Date input with VueBootstrapDatetimePicker</li><li>**slot**: Not a field, but generates a place to insert Vue nodes</li><li>**group**: Not a field, but groups fields under a manageable section</li><li>**hardcoded**: Not displayed, but will be included in form value.</li></ul> |
 | required | `Boolean` | `false` | If set to true, a red asterisk will appear on the right of the label. No validation is performed. |
 | disabled | `Boolean` | `false` | If set to true, the field will be disabled |
 | disabledUnless | `String` | `null` | The value is another field name. Will disable unless that field is evaluated to true. |
@@ -106,6 +106,32 @@ Any properties missing will be set into their default values. Any other properti
 | ~canAny~ | `String[]` | `null` | Determines if the current user can see the field. The value is a list of permission names. |
 | ~hasAnyRole~ | `String[]` | `null` | Determines if the current user can see the field. The value is a list of role names. |
 | help | `String` | `""` | The content of this property is parsed as Markdown to transform into HTML displayed under the field |
+
+### Languages
+
+These should be loaded before Vue OmniForm.
+
+The following is an example language file. The `code` property does not need to be a legal code, and translated content is just sent under the defined `code` to the server as a JSON object. `hidden` only affects visibility.
+
+```js
+window.langs = [
+  {
+    code: 'zh-TW',
+    name: 'Chinese T.',
+    hidden: false,
+  },
+  {
+    code: 'zh-CN',
+    name: 'Chinese S.',
+    hidden: true,
+  },
+  {
+    code: 'en',
+    name: 'English',
+    hidden: false,
+  },
+];
+```
 
 ## Groups
 
