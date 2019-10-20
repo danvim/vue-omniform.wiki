@@ -78,12 +78,14 @@ field_name:
   showIf: Conditionally disabled
   default: Default value
   transformer: Function that will transform the input value to a required format
-  can: Permission
-  role: Role
-  canAny: Permissions
-  hasAnyRole: Roles
+  #can: Permission
+  #role: Role
+  #canAny: Permissions
+  #hasAnyRole: Roles
   help: Markdown help
 ```
+
+**NOTE**: `can`, `role`, `canAny`, `hasAnyRole` used to be included in the project for complete client-side rendering, and the logic was accomplished through VueX. However, I removed the logic prior to initial committing. This may or may not be added back in the future.
 
 Any properties missing will be set into their default values. Any other properties defined here are passed down to their respective Vue components.
 
@@ -99,10 +101,10 @@ Any properties missing will be set into their default values. Any other properti
 | showIf | `String` | `null` | The value is another field name. Will show if that field is evaluated to true. |
 | default | `any` | `null` | The default value of the input |
 | transformer | `String` | `__identity` | The name of the function under the `transformers` prop of `OmniForm` to transform the input before returning the result. `__identity` is defined as `(i) => i` |
-| can | `String` | `null` | Determines if the current user can see the field. The value is a permission name. |
-| role | `String` | `null` | Determines if the current user can see the field. The value is a role name. |
-| canAny | `String[]` | `null` | Determines if the current user can see the field. The value is a list of permission names. |
-| hasAnyRole | `String[]` | `null` | Determines if the current user can see the field. The value is a list of role names. |
+| ~can~ | `String` | `null` | Determines if the current user can see the field. The value is a permission name. |
+| ~role~ | `String` | `null` | Determines if the current user can see the field. The value is a role name. |
+| ~canAny~ | `String[]` | `null` | Determines if the current user can see the field. The value is a list of permission names. |
+| ~hasAnyRole~ | `String[]` | `null` | Determines if the current user can see the field. The value is a list of role names. |
 | help | `String` | `""` | The content of this property is parsed as Markdown to transform into HTML displayed under the field |
 
 ## Groups
